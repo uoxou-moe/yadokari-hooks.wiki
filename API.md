@@ -31,19 +31,19 @@
 
 **Extends:** [Common Event Format](#common-event-format)
 
-| Field   | Type                     | Description         |
-| ------- | ------------------------ | ------------------- |
-| `event` | `"server_start"`         | Type of event       |
-| `data`  | Server Start Data Object | Event-specific data |
+| Field   | Type                                                  | Description         |
+| ------- | ----------------------------------------------------- | ------------------- |
+| `event` | `"server_start"`                                      | Type of event       |
+| `data`  | [Server Start Data Object](#server-start-data-object) | Event-specific data |
 
 ### Server Start Data Object
 
-| Field            | Type                   | Description                             |
-| ---------------- | ---------------------- | --------------------------------------- |
-| `version`        | string                 | Minecraft version                       |
-| `host`           | string                 | Server host address                     |
-| `port`           | number                 | Server port number                      |
-| `implementation` | Plugin Metadata Object | Metadata of the implementation platform |
+| Field            | Type                                              | Description                             |
+| ---------------- | ------------------------------------------------- | --------------------------------------- |
+| `version`        | string                                            | Minecraft version                       |
+| `host`           | string                                            | Server host address                     |
+| `port`           | number                                            | Server port number                      |
+| `implementation` | [Plugin Metadata Object](#plugin-metadata-object) | Metadata of the implementation platform |
 
 ---
 
@@ -61,10 +61,10 @@
 
 **Extends:** [Common Event Format](#common-event-format)
 
-| Field   | Type                    | Description         |
-| ------- | ----------------------- | ------------------- |
-| `event` | `"server_stop"`         | Type of event       |
-| `data`  | Server Stop Data Object | Event-specific data |
+| Field   | Type                                                | Description         |
+| ------- | --------------------------------------------------- | ------------------- |
+| `event` | `"server_stop"`                                     | Type of event       |
+| `data`  | [Server Stop Data Object](#server-stop-data-object) | Event-specific data |
 
 ### Server Stop Data Object
 
@@ -81,8 +81,10 @@
 {
   "event": "player_join",
   "data": {
-    "player_name": "Steve",
-    "player_uuid": "8667ba71-b85a-4004-af54-457a9734eed7"
+    "player": {
+      "name": "Steve",
+      "uuid": "8667ba71-b85a-4004-af54-457a9734eed7"
+    }
   },
   "timestamp": "2020-01-01 08:31"
 }
@@ -90,17 +92,16 @@
 
 **Extends:** [Common Event Format](#common-event-format)
 
-| Field   | Type                    | Description         |
-| ------- | ----------------------- | ------------------- |
-| `event` | `"player_join"`         | Type of event       |
-| `data`  | Player Join Data Object | Event-specific data |
+| Field   | Type                                                | Description         |
+| ------- | --------------------------------------------------- | ------------------- |
+| `event` | `"player_join"`                                     | Type of event       |
+| `data`  | [Player Join Data Object](#player-join-data-object) | Event-specific data |
 
 ### Player Join Data Object
 
-| Field         | Type   | Description        |
-| ------------- | ------ | ------------------ |
-| `player_name` | string | Player name        |
-| `player_uuid` | string | Player UUID string |
+| Field    | Type                            | Description        |
+| -------- | ------------------------------- | ------------------ |
+| `player` | [Player Object](#player-object) | Player information |
 
 ---
 
@@ -112,8 +113,10 @@
 {
   "event": "player_leave",
   "data": {
-    "player_name": "Steve",
-    "player_uuid": "8667ba71-b85a-4004-af54-457a9734eed7"
+    "player": {
+      "name": "Steve",
+      "uuid": "8667ba71-b85a-4004-af54-457a9734eed7"
+    }
   },
   "timestamp": "2020-01-01 08:32"
 }
@@ -121,17 +124,16 @@
 
 **Extends:** [Common Event Format](#common-event-format)
 
-| Field   | Type                     | Description         |
-| ------- | ------------------------ | ------------------- |
-| `event` | `"player_leave"`         | Type of event       |
-| `data`  | Player Leave Data Object | Event-specific data |
+| Field   | Type                                                  | Description         |
+| ------- | ----------------------------------------------------- | ------------------- |
+| `event` | `"player_leave"`                                      | Type of event       |
+| `data`  | [Player Leave Data Object](#player-leave-data-object) | Event-specific data |
 
 ### Player Leave Data Object
 
-| Field         | Type   | Description        |
-| ------------- | ------ | ------------------ |
-| `player_name` | string | Player name        |
-| `player_uuid` | string | Player UUID string |
+| Field    | Type                            | Description        |
+| -------- | ------------------------------- | ------------------ |
+| `player` | [Player Object](#player-object) | Player information |
 
 ---
 
@@ -143,8 +145,10 @@
 {
   "event": "player_chat",
   "data": {
-    "player_name": "Steve",
-    "player_uuid": "8667ba71-b85a-4004-af54-457a9734eed7",
+    "player": {
+      "name": "Steve",
+      "uuid": "8667ba71-b85a-4004-af54-457a9734eed7"
+    },
     "message": "Hello, world!"
   },
   "timestamp": "2020-01-01 08:33"
@@ -153,17 +157,32 @@
 
 **Extends:** [Common Event Format](#common-event-format)
 
-| Field   | Type                    | Description         |
-| ------- | ----------------------- | ------------------- |
-| `event` | `"player_chat"`         | Type of event       |
-| `data`  | Player Chat Data Object | Event-specific data |
+| Field   | Type                                                | Description         |
+| ------- | --------------------------------------------------- | ------------------- |
+| `event` | `"player_chat"`                                     | Type of event       |
+| `data`  | [Player Chat Data Object](#player-chat-data-object) | Event-specific data |
 
 ### Player Chat Data Object
 
-| Field         | Type   | Description        |
-| ------------- | ------ | ------------------ |
-| `player_name` | string | Player name        |
-| `player_uuid` | string | Player UUID string |
-| `message`     | string | Chat message       |
+| Field     | Type                            | Description        |
+| --------- | ------------------------------- | ------------------ |
+| `player`  | [Player Object](#player-object) | Player information |
+| `message` | string                          | Chat message       |
 
 ---
+
+## Plugin Metadata Object
+
+| Field     | Type   | Description    |
+| --------- | ------ | -------------- |
+| `name`    | string | Plugin name    |
+| `version` | string | Plugin version |
+
+---
+
+## Player Object
+
+| Field  | Type   | Description        |
+| ------ | ------ | ------------------ |
+| `name` | string | Player name        |
+| `uuid` | string | Player UUID string |
