@@ -6,19 +6,19 @@ Edit the `yadokari_hooks.conf` file generated in the server's `config` folder to
 
 | Field   | Type               | Description                          |
 | ------- | ------------------ | ------------------------------------ |
-| `hooks` | array<Hook Object> | List of webhook hook configurations. |
+| `hooks` | array<[Hook Object](#hook-object)> | List of webhook hook configurations. |
 
 ### Hook Object
 
 | Field             | Type                   | Description                                                         |
 | ----------------- | ---------------------- | ------------------------------------------------------------------- |
 | `url`             | string                 | The Webhook URL to send notifications to.                           |
-| `on-server-start` | On Server Start Object | Configuration for notifications when the server starts.             |
-| `on-server-stop`  | On Server Stop Object  | Configuration for notifications when the server stops.              |
-| `on-player-join`  | On Player Join Object  | Configuration for notifications when a player joins.                |
-| `on-player-leave` | On Player Leave Object | Configuration for notifications when a player leaves.               |
-| `on-player-chat`  | On Player Chat Object  | Configuration for notifications when a player sends a chat message. |
-| `format`          | "generic" \| "discord" | Output format for the notification payload.                         |
+| `on-server-start` | [On Server Start Object](#on-server-start-object) | Configuration for notifications when the server starts.             |
+| `on-server-stop`  | [On Server Stop Object](#on-server-stop-object)  | Configuration for notifications when the server stops.              |
+| `on-player-join`  | [On Player Join Object](#on-player-join-object)  | Configuration for notifications when a player joins.                |
+| `on-player-leave` | [On Player Leave Object](#on-player-leave-object) | Configuration for notifications when a player leaves.               |
+| `on-player-chat`  | [On Player Chat Object](#on-player-chat-object)  | Configuration for notifications when a player sends a chat message. |
+| `format`          | `"generic"` \| `"discord"` | Output format for the notification payload.                         |
 
 ### On Server Start Object
 
