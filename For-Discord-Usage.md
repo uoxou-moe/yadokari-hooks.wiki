@@ -29,6 +29,7 @@ yadokari-hooks supports sending events in a format tailored for Discord webhooks
 ## Example Output
 
 With the Discord format enabled, events such as server start, player join, and chat messages will be sent as Discord embed objects, making them visually appealing and easy to read.
+
 ---
 
 For more information, refer to the API documentation and configuration guide.
