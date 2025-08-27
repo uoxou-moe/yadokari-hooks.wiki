@@ -2,6 +2,23 @@
 
 Edit the `yadokari_hooks.conf` file generated in the server's `config` folder to specify the URL for Webhook notifications and configure which events to notify.
 
+## Quick Example
+
+```hocon
+hooks=[
+	{
+		url="https://example.com/webhooks",
+		on-player-chat={
+			enabled: false
+		}
+	},
+	{
+		url="https://discord.com/api/webhooks/xxx",
+		format="discord"
+	}
+]
+```
+
 ## Config Fields
 
 | Field   | Type                               | Description                          |
